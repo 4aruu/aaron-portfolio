@@ -1576,3 +1576,49 @@ p.cs-idea-k { margin: 0 0 6px; font-family: var(--font-mono), ui-monospace, mono
 
 /* The skip link moves focus to <main>; it needs no ring of its own. */
 main:focus { outline: none; }
+
+/* ── Card to case study (2026-11-29) ─────────────────────────────
+   A timeline card that opens a case study unfolds into that page's opener.
+   React's <ViewTransition> shares three names between the two pages (box,
+   meta line, title); everything else crossfades, and the rest of the case
+   study rises in. Browsers without view transitions just change page. */
+
+/* The card's background lives on its own element, so it can stretch into the
+   opener's panel without stretching the text. */
+.tl-card.has-case { isolation: isolate; background: transparent; border-color: transparent; box-shadow: none; }
+.tl-card-bg { position: absolute; inset: -1px; z-index: -1; border-radius: 12px; background: rgb(var(--l1)); border: 1px solid rgb(var(--line) / var(--line-a)); box-shadow: var(--shadow-1), var(--edge); transition: border-color var(--motion-200) var(--ease-out), background-color var(--motion-200) var(--ease-out); }
+@media (hover: hover) {
+  .tl-card.has-case.has-link:hover { background-color: transparent; border-color: transparent; }
+  .tl-card.has-case:hover .tl-card-bg { border-color: rgb(var(--ink) / 0.35); background-color: rgb(var(--l2)); }
+}
+
+/* The opener is the unfolded card: same surface, same kind/date line. */
+.cs-open { position: relative; isolation: isolate; padding: clamp(24px, 4vw, 48px); margin-top: 8px; margin-bottom: 40px; }
+.cs-open-bg { position: absolute; inset: 0; z-index: -1; border-radius: 12px; background: rgb(var(--l1)); border: 1px solid rgb(var(--line) / var(--line-a)); box-shadow: var(--shadow-1), var(--edge); }
+.cs-open-meta { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid rgb(var(--line) / var(--line-a)); }
+.cs-open-meta .plate-kicker { margin: 0; }
+.cs-open-when { margin: 0; font-family: var(--font-mono), ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.02em; color: rgb(var(--ink-2)); }
+
+/* The sticky head and the rail are on both pages: hold them still. */
+.atlas-head { view-transition-name: atlas-head; }
+.atlas-rail { view-transition-name: atlas-rail; }
+
+::view-transition-group(.cs-box),
+::view-transition-group(.cs-morph) { animation-duration: 520ms; animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+::view-transition-old(.cs-box),
+::view-transition-new(.cs-box) { width: 100%; height: 100%; object-fit: fill; }
+::view-transition-old(root) { animation: cs-out 180ms ease-in both; }
+::view-transition-new(root) { animation: cs-in 320ms ease-out 160ms both; }
+::view-transition-new(.cs-rise) { animation: cs-rise 420ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both; }
+::view-transition-old(.cs-fade) { animation: cs-out 160ms ease-in both; }
+@keyframes cs-out { to { opacity: 0; } }
+@keyframes cs-in { from { opacity: 0; } }
+@keyframes cs-rise { from { opacity: 0; transform: translateY(28px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+/* Inside the panel a phone has less room: let long names ("Pharmacy
+   Management System") wrap instead of widening the page. */
+@media (max-width: 479.98px) {
+  .cs-open .cs-title { font-size: clamp(2.5rem, 12vw, 3.5rem); overflow-wrap: anywhere; hyphens: auto; }
+}

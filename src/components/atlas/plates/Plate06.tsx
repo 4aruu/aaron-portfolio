@@ -1,6 +1,22 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { TIMELINE, type Milestone } from "@/data/profile";
 import TimelineReveal from "../motion/TimelineReveal";
+import CaseLink from "../CaseLink";
+
+/* The case study a card opens, if any: "/projects/infobot" → "infobot". */
+const caseId = (m: Milestone) => (m.href?.startsWith("/projects/") ? m.href.slice("/projects/".length) : null);
+
+/* Gives an element a shared view-transition name, only on cards that open a
+   case study; other cards take no part in page transitions. */
+function Morph({ name, children }: { name: string | null; children: React.ReactElement }) {
+  if (!name) return children;
+  return (
+    <ViewTransition name={name} share="cs-morph">
+      {children}
+    </ViewTransition>
+  );
+}
 
 /* Where a card leads, in plain words, and the line it rolls over to on hover:
    something that reads like a small win. */
@@ -42,6 +58,14 @@ function CardLink({ m }: { m: Milestone }) {
       </a>
     );
   }
+  const id = caseId(m);
+  if (id) {
+    return (
+      <CaseLink href={m.href} id={id} className="tl-go">
+        {body}
+      </CaseLink>
+    );
+  }
   if (m.href.startsWith("/")) {
     return (
       <Link href={m.href} className="tl-go">
@@ -80,14 +104,30 @@ export default function Plate06() {
               style={{ "--row": i + 1 } as React.CSSProperties}
             >
               <span className="tl-dot" aria-hidden />
-              <article className={m.href ? "surface tl-card win-host has-link" : "surface tl-card"}>
+              <article
+                className={`surface tl-card${m.href ? " win-host has-link" : ""}${caseId(m) ? " has-case" : ""}`}
+                data-case-card={caseId(m) ?? undefined}
+              >
+                {/* Opening a case study unfolds this card into the case study's opener:
+                    the background, the kind/date line and the title each morph into
+                    their counterpart there (see ProjectDetail and the cs-* transition
+                    rules in globals.css). */}
+                {caseId(m) && (
+                  <ViewTransition name={`case-${caseId(m)}-box`} share="cs-box">
+                    <span className="tl-card-bg" aria-hidden />
+                  </ViewTransition>
+                )}
                 {/* what kind of step, and when */}
-                <header className="tl-card-head">
-                  <span className="tl-kind">{m.kind === "Now" ? "Now" : m.kind}</span>
-                  {m.kind !== "Now" && <time className="tl-when">{m.when}</time>}
-                </header>
+                <Morph name={caseId(m) && `case-${caseId(m)}-meta`}>
+                  <header className="tl-card-head">
+                    <span className="tl-kind">{m.kind === "Now" ? "Now" : m.kind}</span>
+                    {m.kind !== "Now" && <time className="tl-when">{m.when}</time>}
+                  </header>
+                </Morph>
                 {/* what it was, and where */}
-                <h3 className="tl-title">{m.title}</h3>
+                <Morph name={caseId(m) && `case-${caseId(m)}-title`}>
+                  <h3 className="tl-title">{m.title}</h3>
+                </Morph>
                 {m.place && <p className="tl-place">{m.place}</p>}
                 <p className="tl-body">{m.body}</p>
                 {/* what it used, and where to go next */}
