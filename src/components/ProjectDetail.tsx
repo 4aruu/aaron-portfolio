@@ -1,8 +1,12 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { PROJECTS, type Project } from "@/data/projects";
 import AtlasChrome from "@/components/atlas/AtlasChrome";
 import { PLATES } from "@/data/plates";
 import SiteFooter from "@/components/home/SiteFooter";
+import BackToAtlas from "@/components/atlas/BackToAtlas";
+import ScrollTopOnOpen from "@/components/atlas/ScrollTopOnOpen";
+import { TIMELINE } from "@/data/profile";
 
 interface Props {
   projectId: string;
@@ -89,6 +93,9 @@ export default function ProjectDetail({ projectId }: Props) {
   const nextCh = () => String(++ch).padStart(2, "0");
   const hasWhy = Boolean(project.problem || (project.needs && project.needs.length));
 
+  // The date as the timeline card shows it, so the card's date line carries over.
+  const when = TIMELINE.find((m) => m.href === `/projects/${project.id}`)?.when ?? null;
+
   const glance = [
     { k: "Period", v: project.period },
     { k: "Team", v: project.context },
@@ -99,15 +106,29 @@ export default function ProjectDetail({ projectId }: Props) {
   return (
     <AtlasChrome fixedPlate={plate >= 0 ? plate : null}>
       <main id="main" className="cs" tabIndex={-1}>
-        <Link href={plate >= 0 ? `/#${project.id}` : "/#timeline"} className="cs-back">
+        <ScrollTopOnOpen id={project.id} />
+        <BackToAtlas id={project.id} href={plate >= 0 ? `/#${project.id}` : "/#timeline"} className="cs-back">
           <span aria-hidden>←</span> {num ? `Plate ${num} · ` : ""}Back to the atlas
-        </Link>
+        </BackToAtlas>
 
-        {/* 1 · the opener: what it is, and what came of it */}
+        {/* 1 · the opener: what it is, and what came of it. It sits on a panel,
+            because opening a timeline card unfolds that card into it: the card's
+            background, kind/date line and title morph into the panel, the
+            meta line and the title here (names shared with Plate06). */}
         <header className="cs-open">
+          <ViewTransition name={`case-${project.id}-box`} share="cs-box">
+            <span className="cs-open-bg" aria-hidden />
+          </ViewTransition>
+          <ViewTransition name={`case-${project.id}-meta`} share="cs-morph">
+            <div className="cs-open-meta">
+              <p className="plate-kicker">Case study{num ? ` · Plate ${num}` : ""}</p>
+              {when && <p className="cs-open-when">{when}</p>}
+            </div>
+          </ViewTransition>
           <div className="cs-open-text">
-            <p className="plate-kicker">Case study{num ? ` · Plate ${num}` : ""}</p>
-            <h1 className="cs-title">{project.title}</h1>
+            <ViewTransition name={`case-${project.id}-title`} share="cs-morph">
+              <h1 className="cs-title">{project.title}</h1>
+            </ViewTransition>
             <p className="cs-lede">{project.tagline}</p>
             <div className="cs-actions">
               {project.live && (
@@ -141,6 +162,9 @@ export default function ProjectDetail({ projectId }: Props) {
           )}
         </header>
 
+        {/* Everything below the opener rises in after the card has unfolded. */}
+        <ViewTransition enter="cs-rise" exit="cs-fade">
+          <div className="cs-rest">
         {/* 2 · the facts at a glance */}
         <dl className="cs-glance" aria-label="At a glance">
           {glance.map((g) => (
@@ -294,6 +318,8 @@ export default function ProjectDetail({ projectId }: Props) {
           {prev ? <TurnLink p={prev} dir="prev" /> : <span />}
           {next && <TurnLink p={next} dir="next" />}
         </nav>
+          </div>
+        </ViewTransition>
       </main>
       <SiteFooter />
     </AtlasChrome>
