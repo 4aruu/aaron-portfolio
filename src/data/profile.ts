@@ -205,6 +205,14 @@ export const TIMELINE: Milestone[] = [
     body: "Passed after preparing through the IPSR programme.",
   },
   {
+    when: "Nov 2026",
+    kind: "Project",
+    title: "Orion Waypoint",
+    body: "A Chrome side panel that keeps your plan in view and saves your place when you’re pulled away. Local-first; coding agents can read it over MCP.",
+    stack: "Manifest V3 · React · IndexedDB · MCP · Playwright",
+    href: "/projects/orion-waypoint",
+  },
+  {
     when: "Now",
     kind: "Now",
     title: "Next",
