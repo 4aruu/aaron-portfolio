@@ -133,7 +133,7 @@ export default function ProjectDetail({ projectId }: Props) {
             <div className="cs-actions">
               {project.live && (
                 <a href={project.live} target="_blank" rel="noopener noreferrer" className="atlas-btn atlas-btn-primary">
-                  Open the live app <span className="atlas-btn-arrow" aria-hidden>↗</span>
+                  {project.liveLabel ?? "Open the live app"} <span className="atlas-btn-arrow" aria-hidden>↗</span>
                   <span className="sr-only">(opens in a new tab)</span>
                 </a>
               )}
