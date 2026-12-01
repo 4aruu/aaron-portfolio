@@ -4,7 +4,8 @@
  * shows, and `plates` names the plates that show it (numerals from plates.ts).
  *   II   AWS internship        III  Lumira          IV  NutriSwap
  *   V    InfoBot              VI   the route (TaskIT, pharmacy system,
- *                                  first web page, the SOU chatbot internship)
+ *                                  first web page, the SOU chatbot internship,
+ *                                  Orion Waypoint)
  *   VIII this site (the colophon)
  */
 export type Territory = "AI" | "Cloud" | "Backend" | "Data" | "Frontend";
@@ -25,6 +26,7 @@ export const GAZETTEER: Entry[] = [
   { name: "LLaMA 3.2 (Ollama)", territory: "AI", plates: ["III"] },
   { name: "faster-whisper", territory: "AI", plates: ["III"] },
   { name: "edge-tts", territory: "AI", plates: ["III"] },
+  { name: "MCP (Model Context Protocol)", territory: "AI", plates: ["VI"] },
   // Cloud
   { name: "EC2", territory: "Cloud", plates: ["II"] },
   { name: "Application Load Balancer", territory: "Cloud", plates: ["II"] },
@@ -32,7 +34,7 @@ export const GAZETTEER: Entry[] = [
   { name: "CloudWatch", territory: "Cloud", plates: ["II"] },
   { name: "S3 + VPC endpoints", territory: "Cloud", plates: ["II"] },
   { name: "Docker", territory: "Cloud", plates: ["IV"] },
-  { name: "GitHub Actions", territory: "Cloud", plates: ["IV"] },
+  { name: "GitHub Actions", territory: "Cloud", plates: ["IV", "VI"] },
   { name: "Vercel", territory: "Cloud", plates: ["IV"] },
   { name: "Render", territory: "Cloud", plates: ["IV"] },
   { name: "Aiven", territory: "Cloud", plates: ["IV"] },
@@ -48,8 +50,11 @@ export const GAZETTEER: Entry[] = [
   { name: "MySQL", territory: "Data", plates: ["V", "VI"] },
   { name: "SQLite", territory: "Data", plates: ["III"] },
   { name: "MongoDB", territory: "Data", plates: ["VI"] },
+  { name: "IndexedDB", territory: "Data", plates: ["VI"] },
   // Frontend
-  { name: "React", territory: "Frontend", plates: ["III", "IV", "V"] },
+  { name: "React", territory: "Frontend", plates: ["III", "IV", "V", "VI"] },
+  { name: "Chrome extensions (Manifest V3)", territory: "Frontend", plates: ["VI"] },
+  { name: "Playwright + Vitest", territory: "Frontend", plates: ["VI"] },
   { name: "Redux Toolkit", territory: "Frontend", plates: ["IV"] },
   { name: "Next.js + TypeScript", territory: "Frontend", plates: ["VIII"] },
   { name: "HTML + CSS", territory: "Frontend", plates: ["VI", "VIII"] },
