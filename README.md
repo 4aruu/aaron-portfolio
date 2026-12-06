@@ -10,13 +10,13 @@ The portfolio of **Aaron Jacob Sunil**, a cloud and AI engineer based in Kuwait,
 | I | The four territories | AI systems, cloud architecture, software engineering, experiments |
 | II | A web tier that survives | The AWS internship: ALB and Auto Scaling across two Availability Zones |
 | III | The route of a question | Lumira, a voice assistant that answers only from an exhibitor's documents |
-| IV | 231, a specimen sheet | NutriSwap and its fail-closed allergen rule |
+| IV | 231, a specimen sheet | Pakaram and its fail-closed allergen rule |
 | V | Under two minutes | InfoBot's timetable generator, two weeks of scheduling cut to under two minutes |
 | VI | The route | Everything from school to SAA-C03, in order |
 | VII | Gazetteer | An index of tools, each linked to the plates that use it |
 | VIII | Colophon | Contact, and how the atlas was made |
 
-Lumira, NutriSwap, InfoBot, TaskIT and the pharmacy system each have a case study at `/projects/<id>`. The first three start with why the project exists and what's different about it, then cover how it works.
+Lumira, Pakaram, InfoBot, TaskIT and the pharmacy system each have a case study at `/projects/<id>`. The first three start with why the project exists and what's different about it, then cover how it works.
 
 ## Principles
 

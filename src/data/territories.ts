@@ -48,10 +48,10 @@ export const TERRITORIES: Territory[] = [
     area: { x: 6, y: 56, w: 52, h: 40, radius: "40% 60% 50% 50% / 60% 40% 60% 40%" },
     label: { x: 9, y: 89 },
     places: [
-      { name: "APIs (FastAPI)", note: "NutriSwap’s rate-limited API on Render. Lumira and InfoBot run on FastAPI too.", plate: "nutriswap", x: 14, y: 61 },
-      { name: "CI and security scans", note: "Every push runs tests and a production build in GitHub Actions; Trivy scans the image and OWASP ZAP the running app.", plate: "nutriswap", x: 30, y: 69 },
-      { name: "Data modelling", note: "231 dishes in PostgreSQL, each with nutrition, allergen and sustainability data.", plate: "nutriswap", x: 12, y: 77 },
-      { name: "Fail-closed rules", note: "Avoid an allergen and a dish is shown only if its recipe and its preparation are both recorded as free of it.", plate: "nutriswap", x: 34, y: 82 },
+      { name: "APIs (FastAPI)", note: "Pakaram’s rate-limited API on Render. Lumira and InfoBot run on FastAPI too.", plate: "pakaram", x: 14, y: 61 },
+      { name: "CI and security scans", note: "Every push runs tests and a production build in GitHub Actions; Trivy scans the image and OWASP ZAP the running app.", plate: "pakaram", x: 30, y: 69 },
+      { name: "Data modelling", note: "231 dishes in PostgreSQL, each with nutrition, allergen and sustainability data.", plate: "pakaram", x: 12, y: 77 },
+      { name: "Fail-closed rules", note: "Avoid an allergen and a dish is shown only if its recipe and its preparation are both recorded as free of it.", plate: "pakaram", x: 34, y: 82 },
     ],
   },
   {

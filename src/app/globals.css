@@ -1231,7 +1231,7 @@ html:has(.atlas-index[open]) { overflow: hidden; }
   .route-detail { max-width: none; }
 }
 
-/* Plate IV · NutriSwap, specimen sheet */
+/* Plate IV · Pakaram, specimen sheet */
 .p04 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; align-items: start; }
 .p04-text { grid-column: 1 / span 5; display: flex; flex-direction: column; gap: 20px; }
 .p04-title { margin: 0; display: flex; flex-direction: column; gap: 6px; }

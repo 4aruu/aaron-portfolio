@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
 
-/* Plate IV · NutriSwap, as a specimen sheet. */
+/* Plate IV · Pakaram, as a specimen sheet. */
 const RULES = [
   { when: "Both recorded as absent", then: "Shown" },
   { when: "Present or possible in either", then: "Hidden" },
@@ -10,11 +10,11 @@ const RULES = [
 const PIPE = ["PostgreSQL · Aiven", "FastAPI · Render", "231 foods, one fetch", "React filters it"];
 
 export default function Plate04() {
-  const p = PROJECTS.find((x) => x.id === "nutriswap")!;
+  const p = PROJECTS.find((x) => x.id === "pakaram")!;
   return (
-    <section id="nutriswap" className="plate p04 plate-ruled" aria-labelledby="p04-title">
+    <section id="pakaram" className="plate p04 plate-ruled" aria-labelledby="p04-title">
       <div className="p04-text">
-        <p className="plate-kicker">Plate IV · NutriSwap · specimen sheet</p>
+        <p className="plate-kicker">Plate IV · Pakaram · specimen sheet</p>
         <h2 id="p04-title" className="p04-title">
           <span className="p04-num">231</span>
           <span className="p04-num-label">dishes, Kerala cuisine first</span>
@@ -29,7 +29,7 @@ export default function Plate04() {
               <span className="sr-only">(opens in a new tab)</span>
             </a>
           )}
-          <Link href="/projects/nutriswap" className="atlas-link">
+          <Link href="/projects/pakaram" className="atlas-link">
             Read the case study <span aria-hidden>→</span>
           </Link>
           {p.github && (

@@ -176,10 +176,10 @@ export const TIMELINE: Milestone[] = [
   {
     when: "Dec 2025 – Apr 2026",
     kind: "Project",
-    title: "NutriSwap",
+    title: "Pakaram",
     body: "A full-stack food alternatives finder with CI, security scans and three-cloud deployment.",
     stack: "Docker · PostgreSQL · GitHub Actions · Vercel · Render · Aiven",
-    href: "/projects/nutriswap",
+    href: "/projects/pakaram",
   },
   {
     when: "2026",
