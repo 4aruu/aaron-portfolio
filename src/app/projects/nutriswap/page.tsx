@@ -1,13 +1,6 @@
-import ProjectDetail from "@/components/ProjectDetail";
-import { PROJECTS } from "@/data/projects";
+import { redirect } from "next/navigation";
 
-const project = PROJECTS.find((p) => p.id === "nutriswap")!;
-
-export const metadata = {
-  title: `${project.title} — Aaron Jacob Sunil`,
-  description: project.description,
-};
-
+/* NutriSwap was renamed Pakaram; old links land on the new page. */
 export default function NutriswapPage() {
-  return <ProjectDetail projectId="nutriswap" />;
+  redirect("/projects/pakaram");
 }

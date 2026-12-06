@@ -14,7 +14,7 @@ export const PLATES: Plate[] = [
   { numeral: "I", title: "The four territories", anchor: "territories" },
   { numeral: "II", title: "A web tier that survives", anchor: "experience" },
   { numeral: "III", title: "The route of a question", anchor: "lumira" },
-  { numeral: "IV", title: "231, a specimen sheet", anchor: "nutriswap" },
+  { numeral: "IV", title: "231, a specimen sheet", anchor: "pakaram" },
   { numeral: "V", title: "Under two minutes", anchor: "infobot" },
   { numeral: "VI", title: "The route", anchor: "timeline" },
   { numeral: "VII", title: "Gazetteer", anchor: "toolkit" },

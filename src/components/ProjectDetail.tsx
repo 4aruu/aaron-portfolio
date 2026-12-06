@@ -83,7 +83,7 @@ export default function ProjectDetail({ projectId }: Props) {
   const prev = idx > 0 ? PROJECTS[idx - 1] : null;
   const next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
 
-  // Lumira, NutriSwap and InfoBot have plates of their own; the others do not.
+  // Lumira, Pakaram and InfoBot have plates of their own; the others do not.
   const plate = PLATES.findIndex((pl) => pl.anchor === project.id);
   const num = plate >= 0 ? PLATES[plate].numeral : null;
   const tag = (i: number) => (num ? `${num}.${i}` : `§${i}`);

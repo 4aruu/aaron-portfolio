@@ -2,7 +2,7 @@
  * Plate VII, the gazetteer: an index of tools by where they appear.
  * Rule: a tool is listed only if it was used in a project or a job the atlas
  * shows, and `plates` names the plates that show it (numerals from plates.ts).
- *   II   AWS internship        III  Lumira          IV  NutriSwap
+ *   II   AWS internship        III  Lumira          IV  Pakaram
  *   V    InfoBot              VI   the route (TaskIT, pharmacy system,
  *                                  first web page, the SOU chatbot internship,
  *                                  Orion Waypoint)

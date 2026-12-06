@@ -142,16 +142,16 @@ export const PROJECTS: Project[] = [
     role: "Wrote the code, end to end, in a team of four.",
   },
   {
-    id: "nutriswap",
+    id: "pakaram",
     tier: "featured",
-    title: "NutriSwap",
+    title: "Pakaram",
     tagline: "Find a healthier swap for a dish you already eat, filtered by health goal and allergen.",
     description:
       "Full-stack food alternatives finder for 231 Kerala and international dishes, with fail-closed allergen filtering.",
     period: "Dec 2025 – Apr 2026",
     context: "Solo project",
     longDescription:
-      "A search over 231 curated dishes, Kerala cuisine first, with nutrition, allergen and sustainability data for each. Pick a goal such as Diabetic, Heart-Safe or Weight Loss, mark what you avoid, and NutriSwap suggests alternatives from the same food group and compares any two side by side.",
+      "A search over 231 curated dishes, Kerala cuisine first, with nutrition, allergen and sustainability data for each. Pick a goal such as Diabetic, Heart-Safe or Weight Loss, mark what you avoid, and Pakaram suggests alternatives from the same food group and compares any two side by side. It was called NutriSwap until the rename.",
     problem:
       "Generic nutrition apps rarely know Kerala dishes, and allergen data is often missing. Treating missing data as safe is the dangerous default.",
     needs: [
@@ -168,7 +168,7 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "Swap, don’t just forbid",
-        why: "A list of what not to eat leaves you with nothing to eat. NutriSwap suggests an alternative from the same food group that fits your goal, and puts the two side by side.",
+        why: "A list of what not to eat leaves you with nothing to eat. Pakaram suggests an alternative from the same food group that fits your goal, and puts the two side by side.",
         how: "Goal presets (Diabetic, Heart-Safe, Weight Loss) and a comparison view drawn with Recharts and D3.",
         tech: ["React", "Recharts", "D3"],
       },
